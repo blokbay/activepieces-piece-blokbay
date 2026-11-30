@@ -1,0 +1,41 @@
+{
+  "name": "activepieces-piece-blokbay",
+  "version": "0.1.0",
+  "description": "Activepieces piece for Blokbay: create crypto payments and stablecoin invoices, get payments, and trigger flows when they are paid.",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "files": [
+    "dist/src",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "activepieces",
+    "activepieces-piece",
+    "blokbay",
+    "crypto-payments",
+    "stablecoin",
+    "usdc",
+    "usdt"
+  ],
+  "homepage": "https://github.com/blokbay/activepieces-piece-blokbay",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blokbay/activepieces-piece-blokbay.git"
+  },
+  "license": "MIT",
+  "author": "Blokbay <mail@blokbay.com> (https://blokbay.com)",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@activepieces/pieces-common": "^0.12.5",
+    "@activepieces/pieces-framework": "^0.32.0",
+    "@activepieces/shared": "^0.95.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}

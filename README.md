@@ -1,0 +1,39 @@
+# Blokbay piece for Activepieces
+
+[Activepieces](https://www.activepieces.com) piece for [Blokbay](https://blokbay.com), the non-custodial crypto payment gateway: buyers pay in USDC, USDT, ETH, BTC or SOL and the funds go straight to your own wallet.
+
+## Actions
+
+- **Create Payment**: creates a payment (amount in USD, EUR, GBP, CHF, JPY, CAD, AUD, SGD, HKD or AED) and returns the `url` of the payment page. Optional reference, description, customer email, success and cancel URLs, Idempotency-Key.
+- **Create Invoice**: creates and issues an invoice payable in USDC or USDT, with lines, taxes, due date, external reference and optional email from Blokbay.
+- **Get Payment**: reads a payment by ID (status `pending`, `paid` or `expired`, coin, network, transaction).
+- **Custom API Call**: any other endpoint of the Blokbay API v1.
+
+## Triggers
+
+- **Payment Paid**: runs when a payment is paid (`payment.paid`).
+- **Invoice Paid**: runs when an invoice is paid (`invoice.paid`).
+
+Both check the `Blokbay-Signature` header (`t=<unix>,v1=<HMAC-SHA256 of "<t>.<body>">`, 5 minutes tolerance) with your signing secret and read the object again from the API before the flow runs. Other event types and requests with a wrong signature are ignored.
+
+## Setup
+
+1. In your Blokbay dashboard open **Payments from your site** and copy the secret key (`sk_live_...`). Create a Blokbay connection in Activepieces with it.
+2. For a trigger, copy the webhook URL shown in the trigger into the same dashboard section, then paste the signing secret (`whsec_...`) into the trigger. Blokbay sends one webhook URL per account.
+
+## Install on a self-hosted Activepieces
+
+Platform admin > Pieces > Install piece, package name `activepieces-piece-blokbay` (npm).
+
+## Development
+
+```
+npm install
+npm test     # builds dist/ and runs the tests against a local fake Blokbay API
+```
+
+API reference: https://blokbay.com/docs/api
+
+## License
+
+MIT

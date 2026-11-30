@@ -1,0 +1,16 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: node -e "const {blokbay}=require('./dist/src/index.js'); const m=blokbay.metadata(); if(m.displayName!=='Blokbay'||Object.keys(blokbay.actions()).length!==4||Object.keys(blokbay.triggers()).length!==2) process.exit(1); console.log('piece ok')"
