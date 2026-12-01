@@ -1,7 +1,7 @@
 {
   "name": "activepieces-piece-blokbay",
-  "version": "0.1.0",
-  "description": "Activepieces piece for Blokbay: create crypto payments and stablecoin invoices, get payments, and trigger flows when they are paid.",
+  "version": "0.1.1",
+  "description": "Blokbay crypto payment gateway for Activepieces: create crypto payments (USDT, USDC, ETH, Bitcoin, SOL) and USDC/USDT invoices, and trigger flows when they are paid. Funds go straight to your wallet, 1% fee.",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
   "files": [
@@ -13,10 +13,19 @@
     "activepieces",
     "activepieces-piece",
     "blokbay",
-    "crypto-payments",
-    "stablecoin",
+    "crypto payment gateway",
+    "crypto payments",
+    "accept crypto payments",
+    "usdt payment",
+    "usdc payment",
+    "bitcoin payment",
+    "stablecoin payments",
+    "crypto invoice",
+    "non-custodial",
+    "usdt",
     "usdc",
-    "usdt"
+    "bitcoin",
+    "stablecoin"
   ],
   "homepage": "https://github.com/blokbay/activepieces-piece-blokbay",
   "repository": {
