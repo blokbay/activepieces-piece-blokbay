@@ -1,5 +1,7 @@
 # Blokbay piece for Activepieces
 
+> **Decentralized crypto payment gateway** by [Blokbay](https://blokbay.com/crypto-payment-gateway): non-custodial, each payment is settled on the blockchain and goes straight to your own wallet, never to a Blokbay wallet. The 1% fee is withheld in the same transaction.
+
 [Activepieces](https://www.activepieces.com) piece for [Blokbay](https://blokbay.com), the non-custodial crypto payment gateway: buyers pay in USDC, USDT, ETH, BTC or SOL and the funds go straight to your own wallet.
 
 ## Actions
